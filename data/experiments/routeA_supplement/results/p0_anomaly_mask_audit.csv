@@ -1,0 +1,7 @@
+checkpoint,path,checked_elem_layers,inactive_species_count,max_abs_dW_inactive,max_abs_dW_shared,max_abs_dW_elem_active
+Small_Tucker_Shared_s42,Tucker3D_SReg5e4_n50_s42.model,9,85,0.0,0.6417919397354126,7.399162292480469
+Small_Tucker_Shared_s43,Tucker3D_SReg5e4_n50_s43.model,9,85,0.0,0.628413736820221,6.53493070602417
+Small_Tucker_Shared_s44,Tucker3D_SReg5e4_n50_s44.model,9,85,0.0,0.6016402244567871,8.33890438079834
+Medium_Tucker_Shared_s43,Shared_anchor_n50_s43.model,12,85,0.0,0.6266348361968994,1.201766014099121
+StrictZero_AcAc_s42,Tucker3D_StrictZero_n50_s42.model,9,86,0.0,0.0,5.966480255126953
+StrictZero_LiPS_s42,Tucker3D_StrictZero_n50_s42.model,9,86,0.0,0.0,31.87651824951172

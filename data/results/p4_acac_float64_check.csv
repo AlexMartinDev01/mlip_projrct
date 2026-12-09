@@ -1,0 +1,6 @@
+method,n_seeds,dtype,h_peak_meV,h_dft_peak_meV,h_rmse_meV,d_peak_meV,d_dft_peak_meV,d_rmse_meV
+ZeroShot,1,float64,6.166,14.069,4.197,741.34,1094.43,271.37
+EqLoRA_r4,3,float64,4.081,14.069,5.18,1218.41,1094.43,79.83
+Tucker3D_SReg0,3,float64,9.755,14.069,2.155,1168.54,1094.43,60.48
+Tucker3D_SReg5e4,3,float64,9.164,14.069,2.866,1191.05,1094.43,68.96
+Tucker3D_SReg5e4_EReg2e4,3,float64,9.276,14.069,2.656,1208.5,1094.43,52.92

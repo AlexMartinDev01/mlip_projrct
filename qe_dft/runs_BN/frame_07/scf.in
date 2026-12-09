@@ -1,0 +1,40 @@
+&CONTROL
+  calculation = 'scf',
+  prefix = 'BN_7',
+  outdir = './tmp_qe',
+  pseudo_dir = '/mnt/e/work/mlip_project/experiments/oos_npj_v2/qe_dft/sssp_1.3.0',
+  tprnfor = .true.,
+  tstress = .false.,
+  disk_io = 'none',
+/
+&SYSTEM
+  ibrav = 0,
+  nat = 8,
+  ntyp = 2,
+  ecutwfc = 60.0,
+  ecutrho = 480.0,
+  occupations = 'fixed',
+/
+&ELECTRONS
+  conv_thr = 1.0d-8,
+  mixing_beta = 0.7,
+  electron_maxstep = 150,
+/
+ATOMIC_SPECIES
+  B   10.8100 b_pbe_v1.4.uspp.F.UPF
+  N   14.0070 N.pbe-n-radius_5.UPF
+CELL_PARAMETERS (angstrom)
+      3.6150000000     0.0000000000     0.0000000000
+      0.0000000000     3.6150000000     0.0000000000
+      0.0000000000     0.0000000000     3.6150000000
+ATOMIC_POSITIONS (angstrom)
+  B     -0.0078318900    -0.0020381300    -0.0327393800
+  N      0.9260536100     0.8810008300     0.8424697100
+  B     -0.0638968800     1.8161294000     1.8864545600
+  N      0.9117495800     2.7053180800     2.7255413100
+  B      1.8728000900     0.0109691300     1.7869536400
+  N      2.7665644400     0.9251878200     2.7880378000
+  B      1.8166617200     1.7462765500    -0.0684079600
+  N      2.7937964000     2.7974332900     0.8947740400
+K_POINTS (automatic)
+  6 6 6 0 0 0

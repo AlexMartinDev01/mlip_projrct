@@ -1,0 +1,13 @@
+method,seed,best_epoch,elem_l2_best,shared_l2_best,task_grad_ratio_ep200,f300_meV_A,f1200_meV_A,inorg8_f_meV_A,inorg8_raw_e_meV_at,eos_da0_pct,eos_db0_pct,MgO_f,CaO_f,AlN_f,SiC_f,SiC_C_f,SiC_Si_f,model_path
+Masked2D_r2_SReg5e4,42,165,152.66,149.49,0.364,46.47,115.56,34.01,37.93,0.43,6.34,80.43,27.89,206.9,84.66,87.48,81.84,models/p5_fair_ablation/Masked2D_r2_SReg5e4_n50_s42.model
+Masked2D_r2_SReg5e4,43,180,209.91,148.62,0.401,46.37,116.84,26.65,39.82,0.263,5.78,121.91,26.23,333.56,83.87,103.55,64.19,models/p5_fair_ablation/Masked2D_r2_SReg5e4_n50_s43.model
+Masked2D_r2_SReg5e4,44,200,190.19,145.51,0.364,45.46,115.54,20.25,36.62,0.539,8.03,88.75,64.58,232.12,57.08,58.63,55.53,models/p5_fair_ablation/Masked2D_r2_SReg5e4_n50_s44.model
+Tucker3D_SReg5e4_EReg0,42,-1,,,,43.99,113.93,31.1,43.38,0.243,5.49,34.38,40.06,83.18,1173.85,1404.48,943.21,models/p1a_multiseed/Tucker3D_SReg5e4_n50_s42.model
+Tucker3D_SReg5e4_EReg0,43,-1,,,,44.33,114.95,21.77,34.41,0.165,5.14,86.58,41.33,112.75,1340.05,1366.81,1313.3,models/p1a_multiseed/Tucker3D_SReg5e4_n50_s43.model
+Tucker3D_SReg5e4_EReg0,44,-1,,,,44.18,113.26,28.71,25.06,0.424,5.8,98.35,44.85,151.62,1911.44,1931.03,1891.84,models/p1a_multiseed/Tucker3D_SReg5e4_n50_s44.model
+Tucker3D_SReg5e4_EReg5e5,42,165,147.66,103.4,0.6,44.95,113.86,28.37,43.77,0.234,4.72,48.2,31.78,183.48,288.75,324.26,253.24,models/p6_elem_reg/Tucker3D_SReg5e4_EReg5e5_n50_s42.model
+Tucker3D_SReg5e4_EReg5e5,43,180,147.39,100.3,0.602,44.65,114.83,23.29,34.63,0.168,4.82,108.71,36.78,186.75,363.07,390.48,335.66,models/p6_elem_reg/Tucker3D_SReg5e4_EReg5e5_n50_s43.model
+Tucker3D_SReg5e4_EReg5e5,44,185,161.71,102.72,0.535,44.71,113.31,28.12,26.87,0.412,6.25,97.96,41.83,179.4,419.36,497.33,341.39,models/p6_elem_reg/Tucker3D_SReg5e4_EReg5e5_n50_s44.model
+Tucker3D_SReg5e4_EReg2e4,42,165,63.25,111.22,0.524,45.26,114.06,28.08,43.06,0.219,4.91,54.9,34.2,177.24,126.38,122.92,129.83,models/p6_elem_reg/Tucker3D_SReg5e4_EReg2e4_n50_s42.model
+Tucker3D_SReg5e4_EReg2e4,43,180,59.92,108.66,0.528,44.86,114.9,24.86,35.13,0.166,4.94,113.13,39.6,204.95,94.12,86.35,101.88,models/p6_elem_reg/Tucker3D_SReg5e4_EReg2e4_n50_s43.model
+Tucker3D_SReg5e4_EReg2e4,44,200,66.0,111.78,0.481,44.84,113.59,29.16,27.98,0.41,6.6,94.5,45.83,182.98,232.83,236.3,229.37,models/p6_elem_reg/Tucker3D_SReg5e4_EReg2e4_n50_s44.model

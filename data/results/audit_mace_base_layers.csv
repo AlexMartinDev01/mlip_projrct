@@ -1,0 +1,27 @@
+layer_name,raw_shape,semantic_shape,ndim_raw,numel,has_89_element_axis,adaptation_branch,pct_of_3847696,pct_of_lora_adapted_3845504
+node_embedding.linear.weight,"(11392,)","(89, 128) [e3nn 1D: (11392,)]",1,11392,True,element_2d_masked,0.2961,0.2962
+interactions.0.linear_up.weight,"(16384,)","(16384,)",1,16384,False,shared_2d_lora,0.4258,0.4261
+interactions.0.conv_tp_weights.layer0.weight,"(10, 64)","(10, 64)",2,640,False,shared_2d_lora,0.0166,0.0166
+interactions.0.conv_tp_weights.layer1.weight,"(64, 64)","(64, 64)",2,4096,False,shared_2d_lora,0.1065,0.1065
+interactions.0.conv_tp_weights.layer2.weight,"(64, 64)","(64, 64)",2,4096,False,shared_2d_lora,0.1065,0.1065
+interactions.0.conv_tp_weights.layer3.weight,"(64, 512)","(64, 512)",2,32768,False,shared_2d_lora,0.8516,0.8521
+interactions.0.linear.weight,"(65536,)","(65536,)",1,65536,False,shared_2d_lora,1.7033,1.7042
+interactions.0.skip_tp.weight,"(1458176,)","(128, 89, 128) [e3nn 1D: (1458176,)]",1,1458176,True,element_3d_tucker,37.8974,37.919
+interactions.1.linear_up.weight,"(16384,)","(16384,)",1,16384,False,shared_2d_lora,0.4258,0.4261
+interactions.1.conv_tp_weights.layer0.weight,"(10, 64)","(10, 64)",2,640,False,shared_2d_lora,0.0166,0.0166
+interactions.1.conv_tp_weights.layer1.weight,"(64, 64)","(64, 64)",2,4096,False,shared_2d_lora,0.1065,0.1065
+interactions.1.conv_tp_weights.layer2.weight,"(64, 64)","(64, 64)",2,4096,False,shared_2d_lora,0.1065,0.1065
+interactions.1.conv_tp_weights.layer3.weight,"(64, 512)","(64, 512)",2,32768,False,shared_2d_lora,0.8516,0.8521
+interactions.1.linear.weight,"(65536,)","(65536,)",1,65536,False,shared_2d_lora,1.7033,1.7042
+interactions.1.skip_tp.weight,"(1458176,)","(128, 89, 128) [e3nn 1D: (1458176,)]",1,1458176,True,element_3d_tucker,37.8974,37.919
+products.0.symmetric_contractions.contractions.0.weights_max,"(89, 23, 128)","(89, 23, 128)",3,262016,True,element_3d_tucker,6.8097,6.8136
+products.0.symmetric_contractions.contractions.0.weights.0,"(89, 4, 128)","(89, 4, 128)",3,45568,True,element_3d_tucker,1.1843,1.185
+products.0.symmetric_contractions.contractions.0.weights.1,"(89, 1, 128)","(89, 1, 128)",3,11392,True,element_3d_tucker,0.2961,0.2962
+products.0.linear.weight,"(16384,)","(16384,)",1,16384,False,shared_2d_lora,0.4258,0.4261
+products.1.symmetric_contractions.contractions.0.weights_max,"(89, 23, 128)","(89, 23, 128)",3,262016,True,element_3d_tucker,6.8097,6.8136
+products.1.symmetric_contractions.contractions.0.weights.0,"(89, 4, 128)","(89, 4, 128)",3,45568,True,element_3d_tucker,1.1843,1.185
+products.1.symmetric_contractions.contractions.0.weights.1,"(89, 1, 128)","(89, 1, 128)",3,11392,True,element_3d_tucker,0.2961,0.2962
+products.1.linear.weight,"(16384,)","(16384,)",1,16384,False,shared_2d_lora,0.4258,0.4261
+readouts.0.linear.weight,"(128,)","(128,)",1,128,False,shared_readout_l2,0.0033,0.0
+readouts.1.linear_1.weight,"(2048,)","(2048,)",1,2048,False,shared_readout_l2,0.0532,0.0
+readouts.1.linear_2.weight,"(16,)","(16,)",1,16,False,shared_readout_l2,0.0004,0.0

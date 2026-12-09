@@ -1,0 +1,13 @@
+version,method,train_frames,seed,train_md5,model_path,model_md5,train_sec,e300_mae_meV,f300_mae_meV_A,e1200_mae_meV,f1200_mae_meV_A,inorg_f_meV_A
+nested100_v2,EqLoRA_r4,100,42,a946696dd24995f5eeead829ed8a0ee1,experiments\nested100_v2\models\3bpa_EqLoRA_r4_n100_s42.model,54156bd74572ad4355dfe7beb43f70de,455.2,16.771,36.991,59.14,101.768,40.289
+nested100_v2,EqLoRA_r4,100,43,a946696dd24995f5eeead829ed8a0ee1,experiments\nested100_v2\models\3bpa_EqLoRA_r4_n100_s43.model,530dc32ef652b33edc40dc03d34d1e47,457.6,16.51,37.13,60.645,102.549,44.342
+nested100_v2,EqLoRA_r4,100,44,a946696dd24995f5eeead829ed8a0ee1,experiments\nested100_v2\models\3bpa_EqLoRA_r4_n100_s44.model,b6191af6f6bfe47200390a1063accab8,458.9,17.748,36.904,60.51,103.351,45.514
+nested100_v2,Tucker3D_SReg0,100,42,a946696dd24995f5eeead829ed8a0ee1,experiments\nested100_v2\models\3bpa_Tucker3D_SReg0_n100_s42.model,637f8bf2d7467545292d6d08f8569170,490.9,13.888,31.18,53.222,92.443,88.445
+nested100_v2,Tucker3D_SReg0,100,43,a946696dd24995f5eeead829ed8a0ee1,experiments\nested100_v2\models\3bpa_Tucker3D_SReg0_n100_s43.model,a4c7ebf8cad43bc82ced2c1662267bca,490.7,14.589,31.173,53.837,92.454,52.446
+nested100_v2,Tucker3D_SReg0,100,44,a946696dd24995f5eeead829ed8a0ee1,experiments\nested100_v2\models\3bpa_Tucker3D_SReg0_n100_s44.model,cab6f723dc3be0b6a5aa15bd2f7b163d,493.7,14.276,31.244,53.124,91.347,52.632
+nested100_v2,Tucker3D_SReg5e4,100,42,a946696dd24995f5eeead829ed8a0ee1,experiments\nested100_v2\models\3bpa_Tucker3D_SReg5e4_n100_s42.model,6901f9138da161b8629ee09eacd7e804,528.0,15.987,34.762,58.815,101.146,26.668
+nested100_v2,Tucker3D_SReg5e4,100,43,a946696dd24995f5eeead829ed8a0ee1,experiments\nested100_v2\models\3bpa_Tucker3D_SReg5e4_n100_s43.model,21fbe4f59e59e1dd482861148f4bbae4,529.1,16.672,34.722,58.792,100.231,19.505
+nested100_v2,Tucker3D_SReg5e4,100,44,a946696dd24995f5eeead829ed8a0ee1,experiments\nested100_v2\models\3bpa_Tucker3D_SReg5e4_n100_s44.model,75b527e2673718c374c48b81431e4929,527.6,15.992,35.153,58.708,100.378,30.279
+nested100_v2,Tucker3D_SReg5e4_EReg2e4,100,42,a946696dd24995f5eeead829ed8a0ee1,experiments\nested100_v2\models\3bpa_Tucker3D_SReg5e4_EReg2e4_n100_s42.model,dcc0532e07d00b29f618f5c231925731,0.0,16.171,35.73,58.177,99.905,23.97
+nested100_v2,Tucker3D_SReg5e4_EReg2e4,100,43,a946696dd24995f5eeead829ed8a0ee1,experiments\nested100_v2\models\3bpa_Tucker3D_SReg5e4_EReg2e4_n100_s43.model,5dfabe2e66cb9983747b326cc1783a7c,595.3,16.595,35.63,58.17,99.841,25.21
+nested100_v2,Tucker3D_SReg5e4_EReg2e4,100,44,a946696dd24995f5eeead829ed8a0ee1,experiments\nested100_v2\models\3bpa_Tucker3D_SReg5e4_EReg2e4_n100_s44.model,3c500aeb29be5fabc06c1f8e24bab73d,596.6,16.36,35.836,58.276,99.049,31.353

@@ -1,0 +1,7 @@
+checkpoint,symmetry_test,max_AD_force_meV_A,max_abs_dE_meV,max_abs_dF_meV_A
+Small_Tucker_Shared_s42,SO(3) rotation (5 trials),12949.447123503682,3.364495933055878e-05,0.00021971950741317414
+Small_Tucker_Shared_s42,Translation (5 trials),12949.447123503682,0.0,8.003553375601768e-11
+Small_Tucker_Shared_s42,Same-species permutation (5 trials),12949.447123503682,0.0,4.524736141320318e-11
+Small_Tucker_Shared_s43,SO(3) rotation (5 trials),8984.371398402116,1.4767516404390335e-05,0.00011884116202054429
+Small_Tucker_Shared_s43,Translation (5 trials),8984.371398402116,0.0,1.23463905765675e-10
+Small_Tucker_Shared_s43,Same-species permutation (5 trials),8984.371398402116,0.0,8.174083632184193e-11

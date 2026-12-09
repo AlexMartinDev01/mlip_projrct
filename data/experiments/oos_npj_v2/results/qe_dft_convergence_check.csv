@@ -1,0 +1,4 @@
+formula,std_ecutwfc_Ry,std_ecutrho_Ry,std_kpts,hi_ecutwfc_Ry,hi_ecutrho_Ry,hi_kpts,force_diff_MAE_meV_A,force_diff_MAX_meV_A
+BN,60.0,480.0,"(6, 6, 6)",75.0,600.0,"(8, 8, 8)",1.498,3.514
+ZrC,45.0,360.0,"(8, 8, 8)",60.0,480.0,"(10, 10, 10)",7.402,14.735
+SiC,45.0,360.0,"(6, 6, 6)",60.0,480.0,"(8, 8, 8)",0.492,1.896

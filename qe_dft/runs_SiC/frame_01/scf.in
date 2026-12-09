@@ -1,0 +1,40 @@
+&CONTROL
+  calculation = 'scf',
+  prefix = 'SiC_1',
+  outdir = './tmp_qe',
+  pseudo_dir = '/mnt/e/work/mlip_project/experiments/oos_npj_v2/qe_dft/sssp_1.3.0',
+  tprnfor = .true.,
+  tstress = .false.,
+  disk_io = 'none',
+/
+&SYSTEM
+  ibrav = 0,
+  nat = 8,
+  ntyp = 2,
+  ecutwfc = 45.0,
+  ecutrho = 360.0,
+  occupations = 'fixed',
+/
+&ELECTRONS
+  conv_thr = 1.0d-8,
+  mixing_beta = 0.7,
+  electron_maxstep = 150,
+/
+ATOMIC_SPECIES
+  C   12.0110 C.pbe-n-kjpaw_psl.1.0.0.UPF
+  Si  28.0850 Si.pbe-n-rrkjus_psl.1.0.0.UPF
+CELL_PARAMETERS (angstrom)
+      4.3600000000     0.0000000000     0.0000000000
+      0.0000000000     4.3600000000     0.0000000000
+      0.0000000000     0.0000000000     4.3600000000
+ATOMIC_POSITIONS (angstrom)
+  Si    -0.0214163900    -0.0176066800     0.0266154600
+  C      1.1082722000     1.1106366300     1.1115410500
+  Si     0.1070823800     2.1596792500     2.1543878600
+  C      1.0493113600     3.3007989700     3.3264486100
+  Si     2.1743026300    -0.0420078200     2.1387759400
+  C      3.3025296400     1.1271627100     3.2971577100
+  Si     2.1467245100     2.1916080700     0.0058342900
+  C      3.2809344300     3.3135714400     1.1011797800
+K_POINTS (automatic)
+  6 6 6 0 0 0

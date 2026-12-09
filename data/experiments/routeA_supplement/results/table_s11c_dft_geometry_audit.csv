@@ -1,0 +1,4 @@
+crystal,structure,perturbation,n_frames,rms_disp_mean_A,rms_disp_min_A,rms_disp_max_A,ideal_d0_A,d_min_A,d_min_over_d0,pbe_mean_abs_comp_meV_A,pbe_max_abs_comp_meV_A,pbe_mean_vec_norm_meV_A,pbe_max_vec_norm_meV_A
+c-BN,"zincblende (8-atom, a=3.615 Å)",Gaussian rattle (stdev=0.05 Å),8,0.0755,0.0589,0.1021,1.5653,1.3406,0.8564,1517.37,5851.6,2931.43,9086.6
+SiC,"zincblende (8-atom, a=4.360 Å)",Gaussian rattle (stdev=0.05 Å),8,0.0755,0.0589,0.1021,1.8879,1.661,0.8798,1124.93,4558.94,2186.51,7156.6
+ZrC,"rocksalt (8-atom, a=4.698 Å)",Gaussian rattle (stdev=0.05 Å),8,0.0755,0.0589,0.1021,2.349,2.1993,0.9363,513.83,2375.79,1016.4,2951.25

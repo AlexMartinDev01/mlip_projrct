@@ -1,0 +1,5 @@
+method,algo,lambda,lr,n_seeds,f300_meV_A_mean,f300_meV_A_std,f1200_meV_A_mean,f1200_meV_A_std,inorg8_f_meV_A_mean,inorg8_f_meV_A_std,eos_da0_pct_mean,eos_da0_pct_std,eos_db0_pct_mean,eos_db0_pct_std,MgO_f_meV_A_mean,MgO_f_meV_A_std,CaO_f_meV_A_mean,CaO_f_meV_A_std,AlN_f_meV_A_mean,AlN_f_meV_A_std,SiC_f_meV_A_mean,SiC_f_meV_A_std,BN_f_meV_A_mean,BN_f_meV_A_std
+L2SP_lam5e-04_lr3e-03,L2SP,0.0005,0.003,3,40.81,0.31,105.57,0.18,67.13,2.43,0.58,0.04,6.66,0.13,143.76,24.38,65.38,4.91,344.84,29.17,141.18,15.53,142.84,33.65
+L2SP_lam5e-02_lr3e-03,L2SP,0.05,0.003,3,64.57,0.06,149.27,0.47,8.76,0.21,0.07,0.0,2.06,0.02,28.99,1.11,13.96,0.31,61.82,0.08,30.27,2.06,159.56,3.17
+DiagEWC_iso_lam5e-04_lr3e-03,DiagEWC_iso,0.0005,0.003,3,39.53,0.39,103.52,0.28,59.83,2.26,0.35,0.02,6.09,0.24,116.12,6.08,73.33,3.51,338.98,20.74,139.45,4.74,146.36,14.46
+DiagEWC_iso_lam5e-02_lr3e-03,DiagEWC_iso,0.05,0.003,3,44.01,0.34,110.95,0.18,13.48,0.34,0.04,0.0,0.7,0.09,115.89,4.0,69.28,1.9,157.1,5.75,122.85,12.77,103.58,9.54

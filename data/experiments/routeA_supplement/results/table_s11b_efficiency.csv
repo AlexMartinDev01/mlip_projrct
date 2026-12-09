@@ -1,0 +1,7 @@
+gpu,method,trainable_params,pct_of_base,peak_vram_GB,proxy_calib_sec,sec_per_epoch,total_200ep_min,infer_3bpa_ms_per_frame,infer_cBN_ms_per_frame
+NVIDIA GeForce RTX 5060,Masked_Tucker,125794,3.27,0.27,0.0,1.188,3.96,27.91,27.84
+NVIDIA GeForce RTX 5060,Dual_anchor_II,125794,3.27,0.289,0.0,1.374,4.58,28.55,24.18
+NVIDIA GeForce RTX 5060,Anchored_2D_LoRA,123932,3.22,0.283,0.0,0.999,3.33,27.87,27.77
+NVIDIA GeForce RTX 5060,Direct_element_masked_FT,3732496,97.01,0.35,0.0,1.079,3.6,27.73,14.21
+NVIDIA GeForce RTX 5060,Full_FT,3847696,100.0,0.326,0.0,0.92,3.07,28.82,28.22
+NVIDIA GeForce RTX 5060,Proxy_calibrated_DiagEWC,3847696,100.0,0.372,3.63,1.142,3.87,29.4,29.21

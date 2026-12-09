@@ -1,0 +1,6 @@
+method,elem_reg,best_epoch,elem_l2_best,shared_l2_best,task_grad_ratio_ep200,f300_meV_A,f1200_meV_A,inorg8_f_meV_A,inorg8_raw_e_meV_at,eos_da0_pct,eos_db0_pct,MgO_f,CaO_f,AlN_f,SiC_f,SiC_C_f,SiC_Si_f,model_path
+Masked2D_r2_SReg5e4,0.0,165,152.66,149.49,0.364,46.47,115.56,34.01,37.93,0.43,6.34,80.43,27.89,206.9,84.66,87.48,81.85,models/p5_fair_ablation/Masked2D_r2_SReg5e4_n50_s42.model
+Tucker3D_SReg5e4_EReg0,0.0,195,2286.44,92.45,0.712,43.99,113.93,31.08,43.47,0.243,5.49,34.34,40.18,83.22,1167.12,1395.05,939.18,models/p5_fair_ablation/Tucker3D_GradAudit_SReg5e4_n50_s42.model
+Tucker3D_SReg5e4_EReg1e5,1e-05,195,443.32,97.02,0.664,44.26,113.99,29.42,44.03,0.236,5.04,39.57,31.33,161.72,581.01,765.34,396.69,models/p6_elem_reg/Tucker3D_SReg5e4_EReg1e5_n50_s42.model
+Tucker3D_SReg5e4_EReg5e5,5e-05,165,147.66,103.4,0.6,44.95,113.86,28.37,43.77,0.234,4.72,48.2,31.78,183.48,288.75,324.26,253.24,models/p6_elem_reg/Tucker3D_SReg5e4_EReg5e5_n50_s42.model
+Tucker3D_SReg5e4_EReg2e4,0.0002,165,63.25,111.22,0.524,45.26,114.06,28.08,43.06,0.219,4.91,54.9,34.2,177.24,126.38,122.92,129.83,models/p6_elem_reg/Tucker3D_SReg5e4_EReg2e4_n50_s42.model

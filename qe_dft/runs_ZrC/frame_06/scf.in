@@ -1,0 +1,42 @@
+&CONTROL
+  calculation = 'scf',
+  prefix = 'ZrC_6',
+  outdir = './tmp_qe',
+  pseudo_dir = '/mnt/e/work/mlip_project/experiments/oos_npj_v2/qe_dft/sssp_1.3.0',
+  tprnfor = .true.,
+  tstress = .false.,
+  disk_io = 'none',
+/
+&SYSTEM
+  ibrav = 0,
+  nat = 8,
+  ntyp = 2,
+  ecutwfc = 45.0,
+  ecutrho = 360.0,
+  occupations = 'smearing',
+  smearing = 'mv',
+  degauss = 0.02,
+/
+&ELECTRONS
+  conv_thr = 1.0d-8,
+  mixing_beta = 0.7,
+  electron_maxstep = 150,
+/
+ATOMIC_SPECIES
+  C   12.0110 C.pbe-n-kjpaw_psl.1.0.0.UPF
+  Zr  91.2240 Zr_pbe_v1.uspp.F.UPF
+CELL_PARAMETERS (angstrom)
+      4.6980000000     0.0000000000     0.0000000000
+      0.0000000000     4.6980000000     0.0000000000
+      0.0000000000     0.0000000000     4.6980000000
+ATOMIC_POSITIONS (angstrom)
+  Zr    -0.0406470500    -0.0207678600    -0.0306048400
+  C      2.3419604600     0.0532990100     0.0078524300
+  Zr    -0.0079317400     2.2972173100     2.2652658500
+  C      2.3246846000     2.3463108700     2.4373965000
+  Zr     2.3555137300     0.0491369800     2.3240352200
+  C     -0.0592471900    -0.0482558400     2.3127387000
+  Zr     2.4554234900     2.3079306700     0.0419244600
+  C     -0.0451463600     2.3955786500     0.0192475500
+K_POINTS (automatic)
+  8 8 8 0 0 0

@@ -1,0 +1,4 @@
+method,temp_K,D_Li_1e5_cm2_s,msd_Li_10ps_A2,msd_PS_10ps_A2
+Dual_anchor_II,400.0,0.555,3.97,0.239
+Dual_anchor_II,600.0,1.355,9.378,0.332
+Dual_anchor_II,700.0,2.718,17.035,0.678

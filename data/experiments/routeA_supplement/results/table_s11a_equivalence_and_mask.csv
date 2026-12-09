@@ -1,0 +1,4 @@
+method,n_eval_frames,max_abs_dE_merge_meV,max_abs_dF_merge_meV_A,checked_elem_layers,max_abs_dW_inactive
+Dual_anchor_II_Tucker3D,34,1.953125,0.0021457672119140625,9,0.0
+Dual_anchored_2D_LoRA,34,1.953125,0.002384185791015625,9,0.0
+Direct_element_masked_FT,34,0.0,0.0,9,0.0

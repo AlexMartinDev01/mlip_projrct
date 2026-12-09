@@ -1,0 +1,9 @@
+formula,d_min_A,active_elem,frozen_elem,method,n_seeds,drift_all_mean,drift_all_std,drift_active_mean,drift_active_std,drift_frozen_mean,drift_frozen_std
+beta-Si3N4,1.7313,N,Si,Anchored_2D_LoRA,3,158.67,27.09,168.95,38.39,144.97,14.01
+beta-Si3N4,1.7313,N,Si,Masked_Tucker,3,303.77,184.76,331.15,211.78,267.27,152.8
+beta-Si3N4,1.7313,N,Si,Shared_anchor,3,167.42,48.72,172.96,55.56,160.04,39.75
+beta-Si3N4,1.7313,N,Si,Dual_anchor_II,3,93.68,13.91,94.12,14.68,93.11,12.92
+alpha-SiO2,1.6046,O,Si,Anchored_2D_LoRA,3,296.71,105.99,313.47,115.45,263.18,88.18
+alpha-SiO2,1.6046,O,Si,Masked_Tucker,3,1756.88,1132.5,1920.46,1302.43,1429.71,813.23
+alpha-SiO2,1.6046,O,Si,Shared_anchor,3,1274.3,1013.98,1362.67,1093.95,1097.57,854.73
+alpha-SiO2,1.6046,O,Si,Dual_anchor_II,3,496.96,377.57,536.09,413.11,418.7,317.28

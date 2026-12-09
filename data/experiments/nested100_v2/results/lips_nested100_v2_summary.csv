@@ -1,0 +1,5 @@
+version,method,train_frames,n_seeds,lips_e_meV_at_mean,lips_e_meV_at_std,lips_rel_e_meV_at_mean,lips_rel_e_meV_at_std,lips_f_meV_A_mean,lips_f_meV_A_std,inorg_raw_e_meV_at_mean,inorg_raw_e_meV_at_std,inorg_rel_e_meV_at_mean,inorg_rel_e_meV_at_std,inorg_f_meV_A_mean,inorg_f_meV_A_std,org_raw_e_meV_at_mean,org_raw_e_meV_at_std,org_rel_e_meV_at_mean,org_rel_e_meV_at_std,org_f_meV_A_mean,org_f_meV_A_std
+nested100_v2,EqLoRA_r4,100,3,1.054,0.091,1.014,0.058,40.3,0.382,173.643,45.109,1.37,0.181,77.044,8.362,78.897,15.58,2.099,0.312,202.446,42.555
+nested100_v2,Tucker3D_SReg0,100,3,0.909,0.017,0.875,0.009,34.904,0.186,171.374,33.293,1.499,0.029,95.854,14.346,43.372,29.766,2.432,0.546,251.622,47.183
+nested100_v2,Tucker3D_SReg5e4,100,3,1.054,0.067,0.969,0.008,40.831,0.139,36.737,5.644,0.541,0.074,32.221,4.092,23.488,4.335,0.925,0.096,68.682,8.624
+nested100_v2,Tucker3D_SReg5e4_EReg2e4,100,3,1.036,0.017,1.016,0.013,41.811,0.065,73.376,2.901,0.704,0.035,45.162,2.842,29.536,2.025,1.017,0.194,74.839,15.886
