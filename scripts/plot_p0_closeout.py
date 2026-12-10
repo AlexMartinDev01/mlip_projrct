@@ -122,7 +122,9 @@ def mechanism():
                xerr=[g.dW_elem_F.std() for g in groups],yerr=[g.cBN_drift_frozen.std() for g in groups],fmt="o-",ms=3,label="Element penalty sweep")
     strict=raw.query("group=='MainSmall_p1b_acac' and method=='Tucker3D_StrictZero'").iloc[0]
     d.axhline(strict.SiC_drift_frozen,ls="--",color="#555",label="AcAc StrictZero · SiC")
-    d.legend(fontsize=5.5);f.axvspan(15,20,color="#e5c789",alpha=.3)
+    d.set_ylim(top=4200)
+    d.legend(fontsize=5.4,loc="upper left",ncol=2)
+    f.axvspan(15,20,color="#e5c789",alpha=.3)
     f.set(yscale="log",xlabel="Element displacement (Frobenius norm)",ylabel="c-BN frozen-B drift (meV/Å)")
     f.set_title("f   Displacement and drift",loc="left");f.legend(fontsize=5.5)
     paths = pd.read_csv(RA/"planB_multicrystal_directional_sensitivity_curves.csv")
@@ -142,7 +144,7 @@ def mechanism():
     for r in bn10.itertuples(index=False):
         ax_j.annotate(str(int(r.seed)), (r.dW_elem_F, r.pbe_all_MAE), xytext=(3, 2), textcoords="offset points", fontsize=6)
     ax_j.axhline(1000, color="#555", ls=":", lw=.8)
-    ax_j.text(.04, .30, "r = +0.140\nρ = +0.055", transform=ax_j.transAxes, va="top", fontsize=7.2,
+    ax_j.text(.04, .62, "r = +0.140\nρ = +0.055", transform=ax_j.transAxes, va="top", fontsize=7.2,
               bbox=dict(boxstyle="round,pad=.25", fc="white", ec="#cccccc", alpha=.9))
     ax_j.set_title("j   c-BN · 10 seeds · scalar norm", loc="left")
     ax_j.set(xlabel=r"Element displacement $\|\Delta W_e\|_F$", ylabel="c-BN PBE MAE (meV/Å)", ylim=(0, 8400))

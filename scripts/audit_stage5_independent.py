@@ -757,6 +757,10 @@ check("supplementary_information.docx embeds all six supplementary figures (Figu
 
 pdf_ok = all((P("article_final")/f).exists() and (out/f).exists() and (P("article_final")/f).read_bytes()==(out/f).read_bytes() and (out/f).stat().st_size > 100000 for f in ["article_final.pdf","supplementary_information.pdf"])
 check("Merged PDFs (article_final.pdf & supplementary_information.pdf) exported and synced", pdf_ok)
+check("SI legends match Fig S4 (b: P-S, c: Li-S) and Fig S2c (a0 = 4.35 A, 3 penalty levels)",
+      "**(b)** P–S (framework), **(c)** Li–S, and **(d)** Li–Li" in si_leg
+      and "a<sub>0</sub> = 4.35 Å" in si_leg and "5 × 10⁻⁵ (Dual I)" in si_leg
+      and "<sub>" not in word_text and "</sub>" not in word_text)
 
 check("Results §1, Fig. 1c and Methods synchronized with canonical Table S2, Table S9 and GiB units",
       all(t in textdoc for t in ["1,366.5 meV/Å", "150.9", "78.8 meV/Å", "44.98 meV/Å", "0.270–0.289 GiB versus 0.326–0.372 GiB", "canonical seed-42 64-frame perturbation panel", "quantifying optimization variability conditional on the fixed 50-frame split", "0.265 ± 0.128%"])

@@ -1,7 +1,7 @@
 # Stage 5 Independent Numerical & Packaging Audit Report
 
-- **Total checks**: `99`
-- **Passed**: `99` / `99`
+- **Total checks**: `100`
+- **Passed**: `100` / `100`
 
 | Status | Check | Detail |
 |---|---|---|
@@ -97,6 +97,7 @@
 | PASS | article_final.docx embeds all five high-resolution main figures (Figures 1-5) | media=5 |
 | PASS | supplementary_information.docx embeds all six supplementary figures (Figures S1-S6) | media=6 |
 | PASS | Merged PDFs (article_final.pdf & supplementary_information.pdf) exported and synced |  |
+| PASS | SI legends match Fig S4 (b: P-S, c: Li-S) and Fig S2c (a0 = 4.35 A, 3 penalty levels) |  |
 | PASS | Results §1, Fig. 1c and Methods synchronized with canonical Table S2, Table S9 and GiB units |  |
 | PASS | Table S2 and Table S9 agree identically on Anchored masked 2D LoRA (46.10 ± 0.56 and 25.64 ± 4.32) |  |
 | PASS | Abstract word count <= 150 words (npj Comput. Mater. guideline) | 137 words |
