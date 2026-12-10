@@ -406,8 +406,14 @@ for file,sheet in zip(p0_files,sheetnames):
 check("Five P0+ CSVs match workbook headers, dimensions, and values",len(p0_files)==5 and same)
 workbook.close()
 captions=(m/"figure_captions.md").read_text("utf8").strip()
-check("Five main and six supplementary panel legends synchronized",
-      main_txt.split("## Figure legends")[1].strip()==captions and len(re.findall(r"^\*\*Figure (?:S)?[1-6] \|",captions,re.M))==11)
+main_leg = main_txt.split("## Figure legends")[1].strip()
+si_md_txt = (m/"supplementary_information.md").read_text("utf8")
+si_leg = si_md_txt.split("## Supplementary Figure Legends (Figures S1–S6)")[1].split("## Supplementary Tables")[0].strip()
+check("Five main legends in manuscript and six supplementary legends in SI match figure_captions.md",
+      (main_leg + "\n\n" + si_leg) == captions
+      and len(re.findall(r"^\*\*Figure [1-5] \|", main_leg, re.M)) == 5
+      and "Figure S1 |" not in main_leg
+      and len(re.findall(r"^\*\*Figure S[1-6] \|", si_leg, re.M)) == 6)
 check("Eleven publication figures have PDF, SVG and PNG versions",
       all((out/"figures"/f"{stem}.{ext}").stat().st_size>1000 for stem in stems for ext in ["pdf","svg","png"]))
 with zipfile.ZipFile(out/"supplementary_information.docx") as z:
@@ -752,10 +758,30 @@ check("supplementary_information.docx embeds all six supplementary figures (Figu
 pdf_ok = all((P("article_final")/f).exists() and (out/f).exists() and (P("article_final")/f).read_bytes()==(out/f).read_bytes() and (out/f).stat().st_size > 100000 for f in ["article_final.pdf","supplementary_information.pdf"])
 check("Merged PDFs (article_final.pdf & supplementary_information.pdf) exported and synced", pdf_ok)
 
-check("Results §1, Fig. 1c and Methods synchronized with canonical Table S2 and panel definitions",
-      all(t in textdoc for t in ["1,366.5 meV/Å", "150.9", "148.6 meV/Å", "44.98 meV/Å", "canonical seed-42 64-frame perturbation panel", "quantifying optimization variability conditional on the fixed 50-frame split"])
-      and "1,475.1" not in textdoc and "75.2 meV/Å" not in textdoc
+check("Results §1, Fig. 1c and Methods synchronized with canonical Table S2, Table S9 and GiB units",
+      all(t in textdoc for t in ["1,366.5 meV/Å", "150.9", "78.8 meV/Å", "44.98 meV/Å", "0.270–0.289 GiB versus 0.326–0.372 GiB", "canonical seed-42 64-frame perturbation panel", "quantifying optimization variability conditional on the fixed 50-frame split", "0.265 ± 0.128%"])
+      and "1,475.1" not in textdoc and "75.2 meV/Å" not in textdoc and "148.6 meV/Å" not in textdoc and "0.270–0.289 GB" not in textdoc
+      and "Peak VRAM (GiB)" in supp_txt and "Peak VRAM (GB)" not in supp_txt
+      and "26.97 ± 6.89" not in supp_txt
       and "ten-seed frozen-Zr differences span zero" in letter)
+
+s9_tbl = parse_md_table(supp_txt, "## Table S9")
+s2_anch = next(r for r in s2_tbl if r[0] == "Anchored masked 2D LoRA")
+s9_anch = next(r for r in s9_tbl if r[0].startswith("Anchored masked 2D LoRA"))
+check("Table S2 and Table S9 agree identically on Anchored masked 2D LoRA (46.10 ± 0.56 and 25.64 ± 4.32)",
+      s2_anch[2] == s9_anch[2] == "46.10 ± 0.56" and s2_anch[3] == s9_anch[3] == "25.64 ± 4.32")
+
+abs_txt = main_txt.split("## Abstract")[1].split("## Introduction")[0].strip()
+abs_words = len(abs_txt.split())
+check("Abstract word count <= 150 words (npj Comput. Mater. guideline)", abs_words <= 150, f"{abs_words} words")
+
+ep_ok = True
+for cname, exp_r in [("BN", 0.988), ("SiC", 0.930), ("ZrC", 0.327)]:
+    sub = sens10[sens10.crystal == cname]
+    ep_ok &= abs(np.corrcoef(sub.actual_dF_RMS, sub.pbe_all_MAE)[0, 1] - exp_r) < 0.001
+check("Discussion and Table S12c report verified 10-seed endpoint RMS correlations (+0.988, +0.930, +0.327)",
+      ep_ok and all(t in textdoc and t in supp_txt for t in ["+0.988", "+0.930", "+0.327"])
+      and "prespecified c-BN severe-failure cutoff" not in supp_txt)
 
 hash_text=lambda t: hashlib.sha256(t.encode("utf8")).hexdigest()
 benchmark_tables=re.findall(r'\*\*Table [12] \|[^\n]+\n\n(?:\|[^\n]*\n)+',main_txt)

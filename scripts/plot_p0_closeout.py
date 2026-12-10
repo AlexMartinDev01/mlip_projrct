@@ -221,7 +221,7 @@ def calibration():
     ax=fig.add_subplot(grid[2,3:]);g=pd.read_csv(RA/"table_s11b_efficiency.csv")
     for i,(r,lab) in enumerate(zip(g.itertuples(),["Tucker","Dual II","2D LoRA","DirectMask","Full FT","Proxy EWC"])):
         ax.scatter(r.peak_vram_GB,r.total_200ep_min,s=22);ax.annotate(lab,(r.peak_vram_GB,r.total_200ep_min),xytext=(3,3),textcoords="offset points",fontsize=7)
-    ax.margins(x=.24,y=.2);ax.set(xlabel="Peak training VRAM (GB)",ylabel="Projected 200 epochs (min)")
+    ax.margins(x=.24,y=.2);ax.set(xlabel="Peak training VRAM (GiB)",ylabel="Projected 200 epochs (min)")
     ax.set_title("e   RTX 5060 · ten timed epochs",loc="left")
     save(fig,"Fig5_scaling_calibration")
 

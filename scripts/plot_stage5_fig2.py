@@ -149,7 +149,7 @@ def main(output="figures/Fig2_mechanism_prediction_dft"):
     ax_b.set_xticks(xb)
     ax_b.set_xticklabels(["TiC", "ZrC", "c-BN", "ZnO", "LiH", r"$\beta$-Si$_3$N$_4$", r"$\alpha$-SiO$_2$"], fontsize=6.5)
     ax_b.set_ylabel("Frozen-species drift vs. MACE-MP-0 (meV/Å)")
-    ax_b.set_title("Prespecified predictions and observed drift")
+    ax_b.set_title("A priori hypothesis-driven predictions")
     ax_b.legend(frameon=False, loc="upper right", fontsize=6.0)
 
     # ==================== Panel c: Force Drift vs. Pretrained MACE-MP-0 (All-atom) ====================

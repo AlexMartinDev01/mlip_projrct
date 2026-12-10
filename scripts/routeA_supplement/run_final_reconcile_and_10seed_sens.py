@@ -56,7 +56,7 @@ def part1_unify_table_s2(device):
     del base_calc; gc.collect()
 
     methods = [
-        ("Anchored_2D_LoRA", "models/p1a_multiseed/EqLoRA_r4_n50_s{s}.model"),
+        ("Anchored_2D_LoRA", "models/p5_fair_ablation/Masked2D_r2_SReg5e4_n50_s{s}.model"),
         ("Shared_anchor",    "models/p1a_multiseed/Tucker3D_SReg5e4_n50_s{s}.model"),
         ("Dual_anchor_I",    "models/p6_elem_reg/Tucker3D_SReg5e4_EReg5e5_n50_s{s}.model"),
         ("Dual_anchor_II",   "models/p1a_multiseed/Tucker3D_SReg5e4_EReg2e4_n50_s{s}.model"),

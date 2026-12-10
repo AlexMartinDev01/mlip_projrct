@@ -1,7 +1,7 @@
 # Stage 5 Independent Numerical & Packaging Audit Report
 
-- **Total checks**: `96`
-- **Passed**: `96` / `96`
+- **Total checks**: `99`
+- **Passed**: `99` / `99`
 
 | Status | Check | Detail |
 |---|---|---|
@@ -50,7 +50,7 @@
 | PASS | S13b three s43 steps; Shared 1/3 and Dual II 3/3 at 1 fs |  |
 | PASS | S13a/b retain distinct s43 temperatures and all run rows |  |
 | PASS | Five P0+ CSVs match workbook headers, dimensions, and values |  |
-| PASS | Five main and six supplementary panel legends synchronized |  |
+| PASS | Five main legends in manuscript and six supplementary legends in SI match figure_captions.md |  |
 | PASS | Eleven publication figures have PDF, SVG and PNG versions |  |
 | PASS | SI DOCX contains all new table headings |  |
 | PASS | Cover letter 350-450 words including salutation and signature | 431 whitespace tokens |
@@ -97,7 +97,10 @@
 | PASS | article_final.docx embeds all five high-resolution main figures (Figures 1-5) | media=5 |
 | PASS | supplementary_information.docx embeds all six supplementary figures (Figures S1-S6) | media=6 |
 | PASS | Merged PDFs (article_final.pdf & supplementary_information.pdf) exported and synced |  |
-| PASS | Results §1, Fig. 1c and Methods synchronized with canonical Table S2 and panel definitions |  |
+| PASS | Results §1, Fig. 1c and Methods synchronized with canonical Table S2, Table S9 and GiB units |  |
+| PASS | Table S2 and Table S9 agree identically on Anchored masked 2D LoRA (46.10 ± 0.56 and 25.64 ± 4.32) |  |
+| PASS | Abstract word count <= 150 words (npj Comput. Mater. guideline) | 137 words |
+| PASS | Discussion and Table S12c report verified 10-seed endpoint RMS correlations (+0.988, +0.930, +0.327) |  |
 | PASS | Original three-seed Tables 1, 2, S1 and S3-S10b retain frozen contents (S2 reconciled) |  |
 | PASS | SI Word native path-integral equation and current audit tables |  |
 | PASS | Abstract, Results, same-backbone references, cover letter and ref18 match final edition |  |
