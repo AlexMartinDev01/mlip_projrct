@@ -1,7 +1,7 @@
 # Stage 5 Independent Numerical & Packaging Audit Report
 
-- **Total checks**: `104`
-- **Passed**: `104` / `104`
+- **Total checks**: `105`
+- **Passed**: `105` / `105`
 
 | Status | Check | Detail |
 |---|---|---|
@@ -105,7 +105,8 @@
 | PASS | Main DOCX formatting: A4, TNR 12pt 1.5x, native H1(11)/H2(5), line numbers, footer PAGE, Table kwn, Ref hanging indent | H1=11, H2=5, refs=35 |
 | PASS | All five main figure legends <= 350 words (Fig 2 <= 310 words) | words=[283, 298, 280, 155, 147] |
 | PASS | Consecutive citations compressed (1-4, 5-8, 9-11, 12-14, 17-19, 26-28, 29-31) |  |
-| PASS | PDF layout gate: 0 split Figs 1-5, 0 split Tables 1-2, 0 split Figs S1-S6, 0 raw <sub> | main=28p figs=[5, 9, 12, 14, 19], SI=40p sfigs=[1, 2, 3, 4, 5, 6] |
+| PASS | PDF layout gate: 0 split Figs 1-5, Table 1 single page, 0 split Table 2, 0 split Figs S1-S6, 0 raw <sub> | main=28p figs=[5, 9, 12, 14, 19] tbl1=p[7], SI=40p sfigs=[1, 2, 3, 4, 5, 6] |
+| PASS | Main figures first cited in strict sequential order (1 -> 2 -> 3 -> 4 -> 5) | order=[1, 2, 3, 4, 5] |
 | PASS | Original three-seed Tables 1, 2, S1 and S3-S10b retain frozen contents (S2 reconciled) |  |
 | PASS | SI Word native path-integral equation and current audit tables |  |
 | PASS | Abstract, Results, same-backbone references, cover letter and ref18 match final edition |  |

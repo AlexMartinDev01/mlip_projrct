@@ -828,17 +828,26 @@ check("Consecutive citations compressed (1-4, 5-8, 9-11, 12-14, 17-19, 26-28, 29
 
 with pymupdf.open(out / "article_final.pdf") as pdf_m:
     m_fig_pages = {n: [i for i, pg in enumerate(pdf_m, 1) if f"Figure {n} |" in pg.get_text() and len(pg.get_images()) == 1] for n in range(1, 6)}
-    m_tbl1_ok = any("Table 1 |" in pg.get_text() and "Pretrained MACE" in pg.get_text() for pg in pdf_m)
+    m_tbl1_pages = [i for i, pg in enumerate(pdf_m, 1) if "Table 1 |" in pg.get_text() and "Pretrained MACE" in pg.get_text() and "89.06 ± 0.52" in pg.get_text()]
     m_tbl2_ok = any("Table 2 |" in pg.get_text() and "2D equivariant LoRA" in pg.get_text() for pg in pdf_m)
     m_total_pages = len(pdf_m)
 with pymupdf.open(out / "supplementary_information.pdf") as pdf_s:
     s_fig_pages = {n: [i for i, pg in enumerate(pdf_s, 1) if f"Figure S{n} |" in pg.get_text() and len(pg.get_images()) == 1] for n in range(1, 7)}
     s_raw_sub = sum(1 for pg in pdf_s if "<sub>" in pg.get_text() or "</sub>" in pg.get_text())
     s_total_pages = len(pdf_s)
-check("PDF layout gate: 0 split Figs 1-5, 0 split Tables 1-2, 0 split Figs S1-S6, 0 raw <sub>",
-      all(len(v) == 1 for v in m_fig_pages.values()) and m_tbl1_ok and m_tbl2_ok
+check("PDF layout gate: 0 split Figs 1-5, Table 1 single page, 0 split Table 2, 0 split Figs S1-S6, 0 raw <sub>",
+      all(len(v) == 1 for v in m_fig_pages.values()) and len(m_tbl1_pages) == 1 and m_tbl2_ok
       and all(len(v) == 1 for v in s_fig_pages.values()) and s_raw_sub == 0,
-      f"main={m_total_pages}p figs={[v[0] for v in m_fig_pages.values()]}, SI={s_total_pages}p sfigs={[v[0] for v in s_fig_pages.values()]}")
+      f"main={m_total_pages}p figs={[v[0] for v in m_fig_pages.values()]} tbl1=p{m_tbl1_pages}, SI={s_total_pages}p sfigs={[v[0] for v in s_fig_pages.values()]}")
+
+prose_only = re.sub(r"\*\*Figure [1-5] \|[\s\S]*?(?=\n### |\n## )", "", main_txt.split("## References")[0])
+first_fig_order = []
+for fm in re.finditer(r"\bFig(?:ure)?\.?\s*([1-5])(?![0-9])", prose_only):
+    n = int(fm.group(1))
+    if n not in first_fig_order:
+        first_fig_order.append(n)
+check("Main figures first cited in strict sequential order (1 -> 2 -> 3 -> 4 -> 5)",
+      first_fig_order == [1, 2, 3, 4, 5], f"order={first_fig_order}")
 
 hash_text=lambda t: hashlib.sha256(t.encode("utf8")).hexdigest()
 benchmark_tables=re.findall(r'\*\*Table [12] \|[^\n]+\n\n(?:\|[^\n]*\n)+',main_txt)
