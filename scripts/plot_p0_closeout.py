@@ -56,7 +56,7 @@ def extended_panels(tmp):
     stack([FIG/"Fig1_architecture_concept.pdf",tmp/"path.pdf"],"Fig1_parameter_partition")
 
     raw=pd.read_csv(RA/"option2_weight_and_drift_raw.csv")
-    fig, axes=plt.subplots(1,2,figsize=(7.2,1.75),layout="constrained")
+    fig, axes=plt.subplots(1,2,figsize=(8.0,1.65),layout="constrained")
     for ax,system,group,methods,title in zip(axes,["cBN","ZrC"],["S9_small","MainSmall_p1a_multiseed"],
             [["DirectMask_SharedAnchor","DirectMask_DualAnchor_II"],["Tucker3D_SReg5e4","Tucker3D_SReg5e4_EReg2e4"]],
             ["e   c-BN · DirectMask · frozen B","f   ZrC · Tucker · frozen Zr"]):
@@ -69,7 +69,7 @@ def extended_panels(tmp):
     from plot_stage5_fig2 import main as reference_panels
     reference_panels(output=tmp/"reference")
     paired = pd.read_csv(RA/"planB_10seed_raw.csv")
-    fig, axes = plt.subplots(1, 3, figsize=(7.2, 1.85), layout="constrained")
+    fig, axes = plt.subplots(1, 3, figsize=(8.0, 1.75), layout="constrained")
     for ax, crystal, title in zip(axes, ["BN", "SiC", "ZrC"], ["g   c-BN", "h   SiC", "i   ZrC"]):
         pairs = paired.pivot(index="seed", columns="method", values=f"{crystal}_pbe_all")
         for shared, dual in pairs[["Shared_anchor", "Dual_anchor_II"]].itertuples(index=False, name=None):
@@ -96,7 +96,7 @@ def mechanism():
     multi=pd.read_csv(RA/"p0_multiseed_branch_interpolation.csv")
     four=pd.read_csv(RA/"option2b_4curves_interpolation.csv")
     raw=pd.read_csv(RA/"option2_weight_and_drift_raw.csv")
-    fig,axes=plt.subplots(4,3,figsize=(10.2,10.2),layout="constrained")
+    fig,axes=plt.subplots(4,3,figsize=(10.8,9.0),layout="constrained")
     a,b,c,d,e,f=axes.flat[:6]
     for name,g in four.groupby("model"):
         label=name.replace("_Shared_s43","").replace("_"," ")

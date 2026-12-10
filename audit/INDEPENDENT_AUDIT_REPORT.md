@@ -1,7 +1,7 @@
 # Stage 5 Independent Numerical & Packaging Audit Report
 
-- **Total checks**: `100`
-- **Passed**: `100` / `100`
+- **Total checks**: `104`
+- **Passed**: `104` / `104`
 
 | Status | Check | Detail |
 |---|---|---|
@@ -50,7 +50,7 @@
 | PASS | S13b three s43 steps; Shared 1/3 and Dual II 3/3 at 1 fs |  |
 | PASS | S13a/b retain distinct s43 temperatures and all run rows |  |
 | PASS | Five P0+ CSVs match workbook headers, dimensions, and values |  |
-| PASS | Five main legends in manuscript and six supplementary legends in SI match figure_captions.md |  |
+| PASS | Five main legends inline in manuscript and six supplementary legends in SI match figure_captions.md |  |
 | PASS | Eleven publication figures have PDF, SVG and PNG versions |  |
 | PASS | SI DOCX contains all new table headings |  |
 | PASS | Cover letter 350-450 words including salutation and signature | 431 whitespace tokens |
@@ -102,6 +102,10 @@
 | PASS | Table S2 and Table S9 agree identically on Anchored masked 2D LoRA (46.10 ± 0.56 and 25.64 ± 4.32) |  |
 | PASS | Abstract word count <= 150 words (npj Comput. Mater. guideline) | 137 words |
 | PASS | Discussion and Table S12c report verified 10-seed endpoint RMS correlations (+0.988, +0.930, +0.327) |  |
+| PASS | Main DOCX formatting: A4, TNR 12pt 1.5x, native H1(11)/H2(5), line numbers, footer PAGE, Table kwn, Ref hanging indent | H1=11, H2=5, refs=35 |
+| PASS | All five main figure legends <= 350 words (Fig 2 <= 310 words) | words=[283, 298, 280, 155, 147] |
+| PASS | Consecutive citations compressed (1-4, 5-8, 9-11, 12-14, 17-19, 26-28, 29-31) |  |
+| PASS | PDF layout gate: 0 split Figs 1-5, 0 split Tables 1-2, 0 split Figs S1-S6, 0 raw <sub> | main=28p figs=[5, 9, 12, 14, 19], SI=40p sfigs=[1, 2, 3, 4, 5, 6] |
 | PASS | Original three-seed Tables 1, 2, S1 and S3-S10b retain frozen contents (S2 reconciled) |  |
 | PASS | SI Word native path-integral equation and current audit tables |  |
 | PASS | Abstract, Results, same-backbone references, cover letter and ref18 match final edition |  |

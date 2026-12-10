@@ -406,13 +406,18 @@ for file,sheet in zip(p0_files,sheetnames):
 check("Five P0+ CSVs match workbook headers, dimensions, and values",len(p0_files)==5 and same)
 workbook.close()
 captions=(m/"figure_captions.md").read_text("utf8").strip()
-main_leg = main_txt.split("## Figure legends")[1].strip()
+main_caps_expected = captions.split("**Figure S1 |")[0].strip()
 si_md_txt = (m/"supplementary_information.md").read_text("utf8")
 si_leg = si_md_txt.split("## Supplementary Figure Legends (Figures S1–S6)")[1].split("## Supplementary Tables")[0].strip()
-check("Five main legends in manuscript and six supplementary legends in SI match figure_captions.md",
-      (main_leg + "\n\n" + si_leg) == captions
-      and len(re.findall(r"^\*\*Figure [1-5] \|", main_leg, re.M)) == 5
-      and "Figure S1 |" not in main_leg
+main_fig_blocks = [b.strip() for b in re.split(r"(?=\*\*Figure [1-5] \|)", main_caps_expected) if b.strip()]
+# Verify every main figure caption block appears verbatim (allowing italic scalar variables) in main_manuscript.md and no orphan Figure legends heading exists
+norm_ital = lambda s: re.sub(r"\*([nLrthc])\*", r"\1", s)
+check("Five main legends inline in manuscript and six supplementary legends in SI match figure_captions.md",
+      all(norm_ital(b) in norm_ital(main_txt) for b in main_fig_blocks)
+      and "## Figure legends" not in main_txt
+      and "Figure S1 |" not in main_txt
+      and len(main_fig_blocks) == 5
+      and (main_caps_expected + "\n\n" + si_leg) == captions
       and len(re.findall(r"^\*\*Figure S[1-6] \|", si_leg, re.M)) == 6)
 check("Eleven publication figures have PDF, SVG and PNG versions",
       all((out/"figures"/f"{stem}.{ext}").stat().st_size>1000 for stem in stems for ext in ["pdf","svg","png"]))
@@ -431,9 +436,9 @@ def placeholders_allowed(name,expected):
 check("Author-only placeholders isolated; no editorial TODOs", all(placeholders_allowed(k,v) for k,v in allowed_loc.items()))
 # Final editorial checks on the packaged text, plotted LiPS series and exported Word.
 disc=main_txt.split("## Discussion")[1].split("## Methods")[0].strip().split("\n\n")[3]
-section4=main_txt.split("### 4. Crystal dynamics")[1].split("### 5.")[0]
-section2=main_txt.split("### 2.")[1].split("### 3.")[0]
-section5=main_txt.split("### 5.")[1].split("## Discussion")[0]
+section4=main_txt.split("### Crystal dynamics expose failure")[1].split("**Figure 4 |")[0]
+section2=main_txt.split("### Hypothesis-driven crystal tests")[1].split("### Force response depends")[0]
+section5=main_txt.split("### Data scaling, cross-domain transfer")[1].split("## Discussion")[0]
 check("Discussion paragraph 4: tested inference cost and backbone calibration",
       "show no measurable inference overhead under the tested conditions once merged" in disc
       and "moderately higher than full fine-tuning" in disc
@@ -786,6 +791,54 @@ for cname, exp_r in [("BN", 0.988), ("SiC", 0.930), ("ZrC", 0.327)]:
 check("Discussion and Table S12c report verified 10-seed endpoint RMS correlations (+0.988, +0.930, +0.327)",
       ep_ok and all(t in textdoc and t in supp_txt for t in ["+0.988", "+0.930", "+0.327"])
       and "prespecified c-BN severe-failure cutoff" not in supp_txt)
+
+# Publication formatting, Word native styles, citation compression, and page-by-page PDF layout gates
+from docx import Document as DocxDoc
+import fitz as pymupdf
+d_main = DocxDoc(out / "article_final.docx")
+s0 = d_main.sections[0]
+a4_ok = (abs(s0.page_width.cm - 21.0) < 0.05 and abs(s0.page_height.cm - 29.7) < 0.05
+         and abs(s0.top_margin.cm - 2.2) < 0.05 and abs(s0.bottom_margin.cm - 2.2) < 0.05
+         and abs(s0.left_margin.cm - 2.5) < 0.05 and abs(s0.right_margin.cm - 2.5) < 0.05)
+norm_st = d_main.styles["Normal"]
+h1_list = [p.text for p in d_main.paragraphs if p.style.name == "Heading 1"]
+h2_list = [p.text for p in d_main.paragraphs if p.style.name == "Heading 2"]
+tbl_kwn = all(p.paragraph_format.keep_with_next for p in d_main.paragraphs if re.match(r"^Table [12] \|", p.text))
+ref_ps = [p for p in d_main.paragraphs if re.match(r"^\d+\.\s+", p.text)]
+ref_fmt_ok = (len(ref_ps) == 35
+              and all(p.paragraph_format.keep_together for p in ref_ps)
+              and all(p.paragraph_format.left_indent and abs(p.paragraph_format.left_indent.cm - 0.6) < 0.05 for p in ref_ps))
+with zipfile.ZipFile(out / "article_final.docx") as z:
+    m_xml = z.read("word/document.xml").decode("utf8")
+    f_xml = z.read("word/footer1.xml").decode("utf8")
+check("Main DOCX formatting: A4, TNR 12pt 1.5x, native H1(11)/H2(5), line numbers, footer PAGE, Table kwn, Ref hanging indent",
+      a4_ok and norm_st.font.name == "Times New Roman" and norm_st.font.size.pt == 12.0
+      and norm_st.paragraph_format.line_spacing == 1.5
+      and len(h1_list) == 11 and len(h2_list) == 5
+      and 'w:restart="continuous"' in m_xml and "PAGE" in f_xml
+      and tbl_kwn and ref_fmt_ok,
+      f"H1={len(h1_list)}, H2={len(h2_list)}, refs={len(ref_ps)}")
+
+cap_words = [len(b.split()) for b in main_fig_blocks]
+check("All five main figure legends <= 350 words (Fig 2 <= 310 words)",
+      all(w <= 350 for w in cap_words) and cap_words[1] <= 310, f"words={cap_words}")
+
+check("Consecutive citations compressed (1-4, 5-8, 9-11, 12-14, 17-19, 26-28, 29-31)",
+      all(f"^{r}^" in main_txt for r in ["1–4", "5–8", "9–11", "12–14", "17–19", "26–28", "29–31"]))
+
+with pymupdf.open(out / "article_final.pdf") as pdf_m:
+    m_fig_pages = {n: [i for i, pg in enumerate(pdf_m, 1) if f"Figure {n} |" in pg.get_text() and len(pg.get_images()) == 1] for n in range(1, 6)}
+    m_tbl1_ok = any("Table 1 |" in pg.get_text() and "Pretrained MACE" in pg.get_text() for pg in pdf_m)
+    m_tbl2_ok = any("Table 2 |" in pg.get_text() and "2D equivariant LoRA" in pg.get_text() for pg in pdf_m)
+    m_total_pages = len(pdf_m)
+with pymupdf.open(out / "supplementary_information.pdf") as pdf_s:
+    s_fig_pages = {n: [i for i, pg in enumerate(pdf_s, 1) if f"Figure S{n} |" in pg.get_text() and len(pg.get_images()) == 1] for n in range(1, 7)}
+    s_raw_sub = sum(1 for pg in pdf_s if "<sub>" in pg.get_text() or "</sub>" in pg.get_text())
+    s_total_pages = len(pdf_s)
+check("PDF layout gate: 0 split Figs 1-5, 0 split Tables 1-2, 0 split Figs S1-S6, 0 raw <sub>",
+      all(len(v) == 1 for v in m_fig_pages.values()) and m_tbl1_ok and m_tbl2_ok
+      and all(len(v) == 1 for v in s_fig_pages.values()) and s_raw_sub == 0,
+      f"main={m_total_pages}p figs={[v[0] for v in m_fig_pages.values()]}, SI={s_total_pages}p sfigs={[v[0] for v in s_fig_pages.values()]}")
 
 hash_text=lambda t: hashlib.sha256(t.encode("utf8")).hexdigest()
 benchmark_tables=re.findall(r'\*\*Table [12] \|[^\n]+\n\n(?:\|[^\n]*\n)+',main_txt)

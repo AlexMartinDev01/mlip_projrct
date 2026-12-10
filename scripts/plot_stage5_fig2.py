@@ -54,8 +54,8 @@ def main(output="figures/Fig2_mechanism_prediction_dft"):
     dft_raw = pd.read_csv("experiments/oos_npj_v2/results_audit_fixes/qe_dft_vs_models_raw.csv")
     sc = pd.read_csv("experiments/oos_npj_v2/results/preregistered_scorecard_v2.csv")
 
-    fig = plt.figure(figsize=(7.2, 6.2))
-    gs = fig.add_gridspec(2, 2, left=0.085, right=0.985, top=0.93, bottom=0.11, wspace=0.28, hspace=0.38)
+    fig = plt.figure(figsize=(8.0, 5.3))
+    gs = fig.add_gridspec(2, 2, left=0.08, right=0.985, top=0.935, bottom=0.10, wspace=0.26, hspace=0.34)
     ax_a = fig.add_subplot(gs[0, 0])
     ax_b = fig.add_subplot(gs[0, 1])
     ax_c = fig.add_subplot(gs[1, 0])
